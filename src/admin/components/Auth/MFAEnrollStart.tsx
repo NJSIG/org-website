@@ -60,7 +60,7 @@ export const MFAEnrollStart: React.FC<Props> = ({ onEnrollStarted, onSkip }) => 
               return;
             }
 
-            setError('Failed to generated enrollment URI');
+            setError('Failed to generate enrollment URI');
           },
           onError(context) {
             console.error(context.error);
