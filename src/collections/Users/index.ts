@@ -17,7 +17,7 @@ export const Users: CollectionConfig = {
     tokenExpiration: SESSION_EXPIRATION,
   },
   access: {
-    create: () => true,
+    create: admin,
     delete: admin,
     read: editor,
     update: admin,
