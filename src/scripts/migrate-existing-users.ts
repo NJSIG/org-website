@@ -60,6 +60,7 @@
  */
 
 import { getAuth, type Auth } from '@/lib/auth';
+import { findAuthUserByEmail } from '@/lib/authHelpers';
 import { RESET_PASSWORD_URL } from '@/lib/authPaths';
 import config from '@payload-config';
 import { randomBytes } from 'crypto';
@@ -157,21 +158,19 @@ async function main() {
 }
 
 async function migrateOne(auth: Auth, user: MigratableUserData): Promise<MigrationResult> {
-  // Idempotency check first rather than relying on `createUser` to return a duplicate-email error.
-  const existing = await auth.api
-    .listUsers({ query: { searchField: 'email', searchValue: user.email, limit: 1 } })
-    .catch(() => null);
-
-  if (existing?.users?.length) {
-    return { email: user.email, status: 'skipped' };
-  }
-
-  if (DRY_RUN) {
-    console.log(`[DRY RUN] Would try to create a Better Auth account for ${user.email}`);
-    return { email: user.email, status: 'created' };
-  }
-
   try {
+    // Idempotency check first rather than relying on `createUser` to return a duplicate-email error.
+    const existing = await findAuthUserByEmail(auth, user.email);
+
+    if (existing !== null && existing.user) {
+      return { email: user.email, status: 'skipped' };
+    }
+
+    if (DRY_RUN) {
+      console.log(`[DRY RUN] Would try to create a Better Auth account for ${user.email}`);
+      return { email: user.email, status: 'created' };
+    }
+
     await auth.api.createUser({
       body: {
         email: user.email,
@@ -187,7 +186,11 @@ async function migrateOne(auth: Auth, user: MigratableUserData): Promise<Migrati
 
     return { email: user.email, status: 'created' };
   } catch (error) {
-    return { email: user.email, status: 'failed', error: (error as Error).message };
+    return {
+      email: user.email,
+      status: 'failed',
+      error: error instanceof Error ? error.message : String(error),
+    };
   }
 }
 

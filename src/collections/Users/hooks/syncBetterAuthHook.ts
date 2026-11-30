@@ -1,16 +1,17 @@
 import { getAuth } from '@/lib/auth';
+import { findAuthUserByEmail } from '@/lib/authHelpers';
 import { randomBytes } from 'crypto';
 import { CollectionAfterChangeHook } from 'payload';
 
 export const syncBetterAuthHook: CollectionAfterChangeHook = async ({ doc, operation }) => {
   if (operation === 'create') {
     const auth = await getAuth();
+    const existing = await findAuthUserByEmail(auth, doc.email);
 
-    const existing = await auth.api
-      .listUsers({ query: { searchField: 'email', searchValue: doc.email, limit: 1 } })
-      .catch(() => null);
+    // TODO: The existing user check could fail, we need to handle those
+    // potential errors here.
 
-    if (existing?.users?.length) {
+    if (existing !== null) {
       return;
     }
 
