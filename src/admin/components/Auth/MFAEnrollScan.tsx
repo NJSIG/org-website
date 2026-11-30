@@ -23,7 +23,7 @@ type Props = {
   onSkip: () => void;
 };
 
-export const MFAEnrollScan = ({ enrollURI, backupCodes, onDeviceEnrolled }: Props) => {
+export const MFAEnrollScan = ({ enrollURI, backupCodes, onDeviceEnrolled, onSkip }: Props) => {
   const [code, setCode] = useState('');
   const [codeTouched, setCodeTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -111,7 +111,13 @@ export const MFAEnrollScan = ({ enrollURI, backupCodes, onDeviceEnrolled }: Prop
         </Button>
 
         <div className="flex gap-2">
-          <Button type="button" variant="button" style="outline" disabled={verifying}>
+          <Button
+            type="button"
+            variant="button"
+            style="outline"
+            onClick={onSkip}
+            disabled={verifying}
+          >
             <span>Skip</span>
           </Button>
 
