@@ -31,6 +31,6 @@ export const betterAuthStrategy: AuthStrategy = {
       return { user: null };
     }
 
-    return { user: { ...doc } };
+    return { user: { ...doc, collection: 'users' } };
   },
 };
