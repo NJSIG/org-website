@@ -3,7 +3,7 @@
 /* Payload Override Styles */
 @layer payload-default {
   html {
-    font-size: var(--base-body-size) px;
+    font-size: var(--base-body-size);
   }
 
   /* Additional Styles for the custom logout button */
