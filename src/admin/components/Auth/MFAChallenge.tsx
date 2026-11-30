@@ -2,6 +2,7 @@
 
 import TitleTheme from '@/components/TitleTheme';
 import { authClient } from '@/lib/authClient';
+import { TRUST_DEVICE_DURATION } from '@/lib/authSettings';
 import { Alert, AlertDescription } from '@/primitives/ui/alert';
 import { Button } from '@/primitives/ui/button';
 import { Checkbox } from '@/primitives/ui/checkbox';
@@ -11,6 +12,7 @@ import { LoaderCircleIcon, ShieldUserIcon, TriangleAlertIcon } from 'lucide-reac
 import { FormEvent, useEffect, useRef, useState } from 'react';
 
 const RESEND_SECONDS = 30;
+const TRUST_DAYS = TRUST_DEVICE_DURATION / 24 / 60 / 60;
 
 type Method = 'totp' | 'otp';
 type Mode = Method | 'backup';
@@ -170,7 +172,9 @@ export const MFAChallenge: React.FC<Props> = ({ methods, onVerified, onCancel })
               onCheckedChange={setTrustDevice}
             />
             <FieldContent>
-              <FieldLabel htmlFor="trust-device">Trust this device for 30 days.</FieldLabel>
+              <FieldLabel htmlFor="trust-device">
+                Trust this device for {TRUST_DAYS} days.
+              </FieldLabel>
             </FieldContent>
           </Field>
         </FieldGroup>
