@@ -6,6 +6,9 @@ import { signOutBetterAuthHook } from './hooks/signOutBetterAuthHook';
 import { syncBetterAuthHook } from './hooks/syncBetterAuthHook';
 import { betterAuthStrategy } from './lib/authStrategy';
 
+// TODO: Add an email-change sync flow with Better Auth to keep the systems aligned when
+// a user's email address changes. Remove the manual email update restriction later.
+
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: {
@@ -40,6 +43,9 @@ export const Users: CollectionConfig = {
       required: true,
       unique: true,
       index: true,
+      access: {
+        update: () => false,
+      },
     },
     {
       type: 'row',
