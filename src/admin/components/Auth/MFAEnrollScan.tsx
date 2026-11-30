@@ -29,7 +29,7 @@ export const MFAEnrollScan = ({ enrollURI, backupCodes, onDeviceEnrolled }: Prop
   const [error, setError] = useState<string | null>(null);
   const [verifying, setVerifying] = useState(false);
 
-  // THe otpauth:// URI carries the shared secret; we should surface it for
+  // The otpauth:// URI carries the shared secret; we should surface it for
   // manual entry if the user can't scan the QR code
   const manualKey = new URL(enrollURI).searchParams.get('secret');
 
