@@ -212,7 +212,7 @@ export const ResetPasswordView: React.FC = () => {
                 )}
               </Field>
               <Field data-invalid={confirmPasswordTouched && confirmPasswordInvalid !== null}>
-                <FieldLabel htmlFor="password">Confirm Password</FieldLabel>
+                <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
                 <Input
                   id="confirm-password"
                   type={showPassword ? 'text' : 'password'}
