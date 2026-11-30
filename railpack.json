@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "steps": {
+    "build": {
+      "commands": ["pnpm exec next build --experimental-build-mode compile"]
+    }
+  },
+  "deploy": {
+    "startCommand": "pnpm exec next build --experimental-build-mode generate && pnpm exec next start"
+  }
+}
