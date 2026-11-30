@@ -116,7 +116,7 @@ export const MFAEnrollScan = ({ enrollURI, backupCodes, onDeviceEnrolled }: Prop
           </Button>
 
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger type="button">
               <span>
                 <CircleQuestionMarkIcon size={16} />
               </span>
