@@ -12,7 +12,7 @@ import {
   TriangleAlertIcon,
 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
-import TitleTheme from '../TitleTheme';
+import TitleTheme from '../../../components/TitleTheme';
 
 type Props = {
   onBack: () => void;

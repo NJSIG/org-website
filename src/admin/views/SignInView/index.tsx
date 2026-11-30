@@ -1,10 +1,10 @@
 'use client';
 
-import { ForgotPasswordForm } from '@/components/Auth/ForgotPasswordForm';
-import { MFAChallenge } from '@/components/Auth/MFAChallenge';
-import { MFAEnrollScan } from '@/components/Auth/MFAEnrollScan';
-import { MFAEnrollStart } from '@/components/Auth/MFAEnrollStart';
-import { SignInForm } from '@/components/Auth/SignInForm';
+import { ForgotPasswordForm } from '@/admin/components/Auth/ForgotPasswordForm';
+import { MFAChallenge } from '@/admin/components/Auth/MFAChallenge';
+import { MFAEnrollScan } from '@/admin/components/Auth/MFAEnrollScan';
+import { MFAEnrollStart } from '@/admin/components/Auth/MFAEnrollStart';
+import { SignInForm } from '@/admin/components/Auth/SignInForm';
 import { Logo } from '@/components/Logo';
 import { ADMIN_ROUTE } from '@/lib/authPaths';
 import { useTheme } from '@payloadcms/ui';

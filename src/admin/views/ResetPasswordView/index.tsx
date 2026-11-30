@@ -190,7 +190,7 @@ export const ResetPasswordView: React.FC = () => {
                     id="password"
                     type={showPassword ? 'text' : 'password'}
                     value={password}
-                    onChange={(e) => setPassword(e.target.value.trim())}
+                    onChange={(e) => setPassword(e.target.value)}
                     onBlur={() => preValidatePassword()}
                     required
                     disabled={success}
@@ -217,7 +217,7 @@ export const ResetPasswordView: React.FC = () => {
                   id="confirm-password"
                   type={showPassword ? 'text' : 'password'}
                   value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value.trim())}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   onBlur={() => preValidateConfirmPassword()}
                   autoComplete="current-password"
                   required

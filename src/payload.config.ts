@@ -141,7 +141,7 @@ export default buildConfig({
       },
       afterLogin: [{ path: '@/admin/components/AfterSignIn#AfterSignIn' }],
       afterNavLinks: [{ path: '@/admin/components/AfterNavLinks#AfterNavLinks' }],
-      logout: { Button: '@/components/Auth/LogoutButton#LogoutButton' },
+      logout: { Button: '@/admin/components/Auth/LogoutButton#LogoutButton' },
     },
   },
   collections,

@@ -51,7 +51,7 @@ export const SignInForm: React.FC<Props> = ({
   const [error, setError] = useState<string | null>(null);
   const [authenticating, setAuthenticating] = useState(false);
 
-  const emailError = emailTouched && email === '';
+  const emailError = emailTouched && email.trim() === '';
   const passwordError = passwordTouched && password === '';
 
   async function handleSubmit(event: FormEvent) {
@@ -61,7 +61,9 @@ export const SignInForm: React.FC<Props> = ({
     setEmailTouched(true);
     setPasswordTouched(true);
 
-    if (email === '' || password === '') {
+    const normalizedEmail = email.trim();
+
+    if (normalizedEmail === '' || password === '') {
       setError('All fields are required.');
       return;
     }
@@ -70,7 +72,7 @@ export const SignInForm: React.FC<Props> = ({
 
     try {
       await authClient.signIn.email(
-        { email, password },
+        { email: normalizedEmail, password },
         {
           async onSuccess(context) {
             if (context.data.twoFactorRedirect) {
@@ -125,7 +127,7 @@ export const SignInForm: React.FC<Props> = ({
               id="email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value.trim())}
+              onChange={(e) => setEmail(e.target.value)}
               onBlur={() => setEmailTouched(true)}
               autoComplete="username"
               required
@@ -152,7 +154,7 @@ export const SignInForm: React.FC<Props> = ({
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
-                onChange={(e) => setPassword(e.target.value.trim())}
+                onChange={(e) => setPassword(e.target.value)}
                 onBlur={() => setPasswordTouched(true)}
                 autoComplete="current-password"
                 required

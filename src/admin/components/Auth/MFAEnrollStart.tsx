@@ -1,5 +1,6 @@
 'use client';
 
+import TitleTheme from '@/components/TitleTheme';
 import { authClient } from '@/lib/authClient';
 import { Alert, AlertDescription } from '@/primitives/ui/alert';
 import { Button } from '@/primitives/ui/button';
@@ -21,7 +22,6 @@ import {
   TriangleAlertIcon,
 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
-import TitleTheme from '../TitleTheme';
 
 type Props = {
   onEnrollStarted: (enrollURI: string, backupCodes: string[]) => void;
@@ -101,7 +101,7 @@ export const MFAEnrollStart: React.FC<Props> = ({ onEnrollStarted, onSkip }) => 
               id="password"
               type={showPassword ? 'text' : 'password'}
               value={password}
-              onChange={(e) => setPassword(e.target.value.trim())}
+              onChange={(e) => setPassword(e.target.value)}
               onBlur={() => setPasswordTouched(true)}
               autoComplete="current-password"
               required
