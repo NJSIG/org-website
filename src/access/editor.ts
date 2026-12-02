@@ -1,4 +1,5 @@
 import { User } from '@/payload-types';
+import { userHasRoles } from '@/utilities/userHasRoles';
 import { AccessArgs, FieldAccessArgs } from 'payload';
 
 type isEditor = (args: AccessArgs<User> | FieldAccessArgs<User>) => boolean;
@@ -7,16 +8,9 @@ type isEditor = (args: AccessArgs<User> | FieldAccessArgs<User>) => boolean;
 // This is useful for collections or global settings that should only be accessible to editor users
 
 export const editor: isEditor = ({ req: { user } }) => {
-  // Scenario 1: User is logged in & has a role of 'editor'
-  if (user && user.role === 'editor') {
+  if (user && userHasRoles(user, ['editor', 'admin'])) {
     return true;
   }
 
-  // Scenario 2: User is logged in & has a role of 'admin'
-  if (user && user.role === 'admin') {
-    return true;
-  }
-
-  // If the user is not an editor, deny access
   return false;
 };

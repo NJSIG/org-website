@@ -1791,7 +1791,7 @@ export interface User {
   firstName: string;
   lastName: string;
   fullName?: string | null;
-  role: 'admin' | 'editor' | 'intake' | 'opra' | 'user';
+  roles: ('admin' | 'editor' | 'agent' | 'user')[];
   updatedAt: string;
   createdAt: string;
   collection: 'users';
@@ -2610,7 +2610,7 @@ export interface UsersSelect<T extends boolean = true> {
   firstName?: T;
   lastName?: T;
   fullName?: T;
-  role?: T;
+  roles?: T;
   updatedAt?: T;
   createdAt?: T;
 }

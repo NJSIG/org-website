@@ -31,7 +31,7 @@ export const Users: CollectionConfig = {
         return true;
       }
 
-      return (user as User).role !== 'admin';
+      return !(user as User).roles.includes('admin');
     },
   },
   fields: [
@@ -80,17 +80,20 @@ export const Users: CollectionConfig = {
       ],
     },
     {
-      name: 'role',
+      name: 'roles',
       type: 'select',
       options: [
         { label: 'Administrator', value: 'admin' },
         { label: 'Editor', value: 'editor' },
-        { label: 'Intake', value: 'intake' },
-        { label: 'OPRA', value: 'opra' },
+        { label: 'Agent', value: 'agent' },
         { label: 'User', value: 'user' },
       ],
       required: true,
+      hasMany: true,
       defaultValue: 'user',
+      admin: {
+        isClearable: false,
+      },
     },
   ],
   hooks: {

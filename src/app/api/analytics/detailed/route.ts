@@ -29,15 +29,10 @@ export async function GET(req: NextRequest) {
     }
 
     const user = auth?.user;
-    // const allowedRoles = new Set(['admin', 'editor']);
 
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
     }
-
-    // if (!allowedRoles.has(user.role)) {
-    //   return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
-    // }
 
     const searchParams = req.nextUrl.searchParams;
     const period = searchParams.get('period') || '7d';

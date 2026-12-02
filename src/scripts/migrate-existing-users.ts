@@ -76,7 +76,7 @@ type MigrationResult =
 type MigratableUserData = {
   email: string;
   fullName?: string;
-  role?: string;
+  roles?: string[];
 };
 
 // Hard-coded constants for the migration script
@@ -176,7 +176,7 @@ async function migrateOne(auth: Auth, user: MigratableUserData): Promise<Migrati
         email: user.email,
         name: user.fullName ?? user.email,
         password: randomBytes(24).toString('hex'), // Randomly generated, never surfaced to the user
-        role: user.role === 'admin' ? 'admin' : 'user', // Better Auth's admin-plugin role, no related to Payload, but we'll make sure admins are correctly assigned/ Pre-verify the email since the user already exists
+        role: user.roles?.includes('admin') ? 'admin' : 'user', // Better Auth's admin-plugin role, no related to Payload, but we'll make sure admins are correctly assigned/ Pre-verify the email since the user already exists
         data: {
           emailVerified: true, // We know the Payload users already own the associated email address, so pre-verify it in Better Auth
           twoFactorEnabled: true, // Email OTP needs no TOTP secret or backup codes

@@ -28,7 +28,7 @@ import path from 'path';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
-import { admin } from './access';
+import { admin, deny } from './access';
 import { ContactPortraits } from './collections/ContactPortraits';
 import { Contacts } from './collections/Contacts';
 import { Documents } from './collections/Documents';
@@ -205,7 +205,7 @@ export default buildConfig({
           return true;
         }
 
-        return (user as User).role !== 'admin';
+        return !(user as User).roles?.includes('admin');
       };
 
       if (!defaultJobsCollection.access) {
@@ -213,9 +213,9 @@ export default buildConfig({
       }
 
       defaultJobsCollection.access.read = admin;
-      defaultJobsCollection.access.create = admin;
-      defaultJobsCollection.access.update = admin;
-      defaultJobsCollection.access.delete = admin;
+      defaultJobsCollection.access.create = deny;
+      defaultJobsCollection.access.update = deny;
+      defaultJobsCollection.access.delete = deny;
 
       return defaultJobsCollection;
     },
