@@ -1,4 +1,4 @@
-import { admin, anyone } from '@/access';
+import { anyone, editor } from '@/access';
 import { linkField } from '@/fields/Link';
 import { linkGroupField } from '@/fields/LinkGroup';
 import { lucideIconPickerField } from '@/fields/LucideIconPicker';
@@ -9,7 +9,7 @@ export const Header: GlobalConfig = {
   slug: 'header',
   access: {
     read: anyone,
-    update: admin,
+    update: editor,
   },
   fields: [
     {
