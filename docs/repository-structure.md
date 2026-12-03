@@ -35,6 +35,10 @@ src/
 │       ├── layout/
 │       └── ...
 │
+├── templates/
+│   ├── pdf/                # PDF templates
+│   └── email/              # Email templates
+│
 ├── fields/                 # Payload field definitions and custom implementations
 │
 ├── globals/                # Payload Global definitions
@@ -53,12 +57,12 @@ This directory is specifically for components and views that extend or customize
 ```text
 admin/
 ├── views/
-│   ├── dashboard/
-│   └── analytics/
+│   ├── Dashboard/
+│   └── Analytics/
 │
 └── components/
-    ├── dashboard-stats/
-    └── custom-navigation/
+    ├── DashboardStats/
+    └── CustomNavigation/
 ```
 
 Keep Payload admin customizations separate from the application's own dashboard components. Although both may contain similar UI elements, they serve different interfaces and have different responsibilities.
@@ -106,9 +110,9 @@ This includes Payload block renderers, content layouts, typography, and media co
 ```text
 components/cms/
 ├── blocks/
-│   ├── hero/
-│   ├── content-grid/
-│   └── call-to-action/
+│   ├── Hero/
+│   ├── ContentGrid/
+│   └── CallToAction/
 │
 ├── layout/
 ├── media/
@@ -125,12 +129,13 @@ Individual blocks can colocate their implementation details:
 
 ```text
 blocks/
-└── hero/
-    ├── component.tsx
+└── Hero/
+    ├── Component.tsx
+    ├── config.ts
     ├── types.ts
     └── components/
-        ├── hero-image.tsx
-        └── hero-content.tsx
+        ├── HeroImage.tsx
+        └── HeroContent.tsx
 ```
 
 This keeps block-specific components, types, and supporting logic together without unnecessarily expanding the global component hierarchy.
@@ -156,19 +161,37 @@ As the dashboard space grows, feature-based organization can be introduced:
 ```text
 dashboard/
 ├── users/
-│   ├── user-table.tsx
-│   ├── user-form.tsx
-│   └── user-filters.tsx
+│   ├── UserTable.tsx
+│   ├── UserForm.tsx
+│   └── UserFilters.tsx
 │
 ├── products/
-│   ├── product-table.tsx
-│   └── product-form.tsx
+│   ├── ProductTable.tsx
+│   └── ProductForm.tsx
 │
 └── analytics/
-    └── revenue-chart.tsx
+    └── RevenueChart.tsx
 ```
 
 Responsibility-based and feature-based organization can coexist where appropriate.
+
+### `templates/`
+
+Contains reusable templates for PDFs and emails.
+
+PDFs are rendered with React-PDF so they can be broken down into components as needed.
+
+```text
+templates/
+├── pdf/
+│   └── Report/
+│       ├── index.tsx
+│       └── components/
+│           ├── Summary.tsx
+│           └── Table.tsx
+│
+└── email/
+```
 
 ### `fields/`
 
@@ -183,18 +206,20 @@ Example:
 ```text
 fields/
 ├── color/
-│   ├── config.ts
-│   ├── component.tsx
+│   ├── types.ts
+│   ├── Component.tsx
 │   └── index.ts
 │
 ├── icon/
-│   ├── config.ts
-│   ├── component.tsx
+│   ├── types.ts
+│   ├── Component.tsx
 │   └── index.ts
 │
 └── link/
-    ├── config.ts
-    └── index.ts
+    ├── Component.ts
+    ├── index.ts
+    ├── admin/
+    └── hooks/
 ```
 
 ### `globals/`
@@ -215,25 +240,27 @@ Example:
 
 ```text
 globals/
-├── header/
+├── Header/
 │   ├── config.ts
-│   └── index.ts
+│   ├── Component.client.tsx
+│   └── Component.tsx
 │
-├── footer/
+├── Footer/
 │   ├── config.ts
-│   └── index.ts
+│   ├── Component.client.tsx
+│   └── Component.tsx
 │
-└── settings/
-    ├── config.ts
-    └── index.ts
+└── Settings/
+    └── config.ts
 ```
 
 Keep Global definitions separate from their frontend rendering components.
 
 For example:
 
-`globals/header/` defines the Payload Header Global, including its fields, access control, and hooks.
-`components/cms/layout/header.tsx` renders the actual public-facing website header.
+`globals/header/` defines the Payload Header Global, including its fields, access control, hooks, and component.
+
+These components are kept close to the global definition because they are built specifically for it.
 
 Although these implementations are related, they have distinct responsibilities.
 
@@ -248,6 +275,7 @@ The following conventions should guide where new components and functionality ar
 | `components/shared/` | 	Components reused across application contexts |
 | `components/cms/` | 	Public-facing CMS content rendering |
 | `components/dashboard/` | 	Custom application dashboard |
+| `templates/` | PDF and Email templates |
 | `fields/` | 	Payload field definitions and implementations |
 | `globals/` | 	Payload Global definitions |
 
