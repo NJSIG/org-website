@@ -36,8 +36,10 @@ import { EventCategories } from './collections/EventCategories';
 import { HeroImages } from './collections/HeroImages';
 import { LegalNotices } from './collections/LegalNotices';
 import { Locations } from './collections/Locations';
+import { OPRARequests } from './collections/OPRARequests';
 import { Subfunds } from './collections/Subfunds';
 import { defaultLexical } from './fields/DefaultLexical';
+import { SiteSettings } from './globals/SiteSettings/config';
 import { RESET_PASSWORD_PATH, SIGN_IN_PATH } from './lib/authPaths';
 import { User } from './payload-types';
 import { tasks } from './tasks';
@@ -59,6 +61,8 @@ const collections = [
   Documents,
   HeroImages,
   ContactPortraits,
+  // Values Collection Group
+  OPRARequests,
   // Administration Group
   Users,
   EventCategories,
@@ -145,7 +149,7 @@ export default buildConfig({
     },
   },
   collections,
-  globals: [Header, Footer],
+  globals: [Header, Footer, SiteSettings],
   blocks,
   editor: defaultLexical,
   secret: process.env.PAYLOAD_SECRET || '',
