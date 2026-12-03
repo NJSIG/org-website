@@ -121,6 +121,7 @@ export interface Config {
     documents: Document;
     'hero-images': HeroImage;
     'contact-portraits': ContactPortrait;
+    'opra-requests': OpraRequest;
     users: User;
     'event-categories': EventCategory;
     redirects: Redirect;
@@ -148,6 +149,7 @@ export interface Config {
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     'hero-images': HeroImagesSelect<false> | HeroImagesSelect<true>;
     'contact-portraits': ContactPortraitsSelect<false> | ContactPortraitsSelect<true>;
+    'opra-requests': OpraRequestsSelect<false> | OpraRequestsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'event-categories': EventCategoriesSelect<false> | EventCategoriesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -165,11 +167,13 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'site-settings': SiteSetting;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en';
@@ -1783,6 +1787,145 @@ export interface LegalNotice {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "opra-requests".
+ */
+export interface OpraRequest {
+  id: string;
+  /**
+   * A brief summary of the request
+   */
+  requestSummary: string;
+  requestor: {
+    firstName: string;
+    middleInitial?: string | null;
+    lastName: string;
+    email: string;
+    streetAddress: string;
+    city: string;
+    state:
+      | 'AL'
+      | 'AK'
+      | 'AZ'
+      | 'AR'
+      | 'CA'
+      | 'CO'
+      | 'CT'
+      | 'DE'
+      | 'FL'
+      | 'GA'
+      | 'HI'
+      | 'ID'
+      | 'IL'
+      | 'IN'
+      | 'IA'
+      | 'KS'
+      | 'KY'
+      | 'LA'
+      | 'ME'
+      | 'MD'
+      | 'MA'
+      | 'MI'
+      | 'MN'
+      | 'MS'
+      | 'MO'
+      | 'MT'
+      | 'NE'
+      | 'NV'
+      | 'NH'
+      | 'NJ'
+      | 'NM'
+      | 'NY'
+      | 'NC'
+      | 'ND'
+      | 'OH'
+      | 'OK'
+      | 'OR'
+      | 'PA'
+      | 'RI'
+      | 'SC'
+      | 'SD'
+      | 'TN'
+      | 'TX'
+      | 'UT'
+      | 'VT'
+      | 'VA'
+      | 'WA'
+      | 'WV'
+      | 'WI'
+      | 'WY';
+    zipCode: string;
+    phone: string;
+    fax?: string | null;
+    preferredDeliveryMethod: 'pick-up' | 'us-mail' | 'on-site' | 'fax' | 'email';
+  };
+  certifications: {
+    convicted: 'yes' | 'no' | 'unknown';
+    commercialUse: 'yes' | 'no' | 'unknown';
+    legalProceeding: 'yes' | 'no' | 'unknown';
+  };
+  request?: {
+    detail?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    underCommonLaw?: boolean | null;
+    commonLawInterest?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
+  signature: {
+    eSignConsent: boolean;
+    eSignature: string;
+  };
+  meta?: {
+    status?: ('submitted' | 'processed' | 'error') | null;
+    processedAt?: string | null;
+    confirmedAt?: string | null;
+    /**
+     * Validation is skipped on submissions entered by NJSIG Staff from outside sources.
+     */
+    outsideSubmission?: boolean | null;
+    /**
+     * Mark this submission to be reprocessed on the next job schedule.
+     */
+    reprocess?: boolean | null;
+    errorLog?:
+      | {
+          error: string;
+          timestamp: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -1996,6 +2139,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'contact-portraits';
         value: string | ContactPortrait;
+      } | null)
+    | ({
+        relationTo: 'opra-requests';
+        value: string | OpraRequest;
       } | null)
     | ({
         relationTo: 'users';
@@ -2603,6 +2750,67 @@ export interface ContactPortraitsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "opra-requests_select".
+ */
+export interface OpraRequestsSelect<T extends boolean = true> {
+  requestSummary?: T;
+  requestor?:
+    | T
+    | {
+        firstName?: T;
+        middleInitial?: T;
+        lastName?: T;
+        email?: T;
+        streetAddress?: T;
+        city?: T;
+        state?: T;
+        zipCode?: T;
+        phone?: T;
+        fax?: T;
+        preferredDeliveryMethod?: T;
+      };
+  certifications?:
+    | T
+    | {
+        convicted?: T;
+        commercialUse?: T;
+        legalProceeding?: T;
+      };
+  request?:
+    | T
+    | {
+        detail?: T;
+        underCommonLaw?: T;
+        commonLawInterest?: T;
+      };
+  signature?:
+    | T
+    | {
+        eSignConsent?: T;
+        eSignature?: T;
+      };
+  meta?:
+    | T
+    | {
+        status?: T;
+        processedAt?: T;
+        confirmedAt?: T;
+        outsideSubmission?: T;
+        reprocess?: T;
+        errorLog?:
+          | T
+          | {
+              error?: T;
+              timestamp?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -2899,6 +3107,39 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: string;
+  opra?: {
+    /**
+     * Disabling the form will prevent users from submitting requests.
+     */
+    disableForm?: boolean | null;
+    /**
+     * This message will be shown when the form is disabled.
+     */
+    disabledMessage?: string | null;
+    /**
+     * Each recipient will receive the OPRA request email.
+     */
+    recipients?:
+      | {
+          type: 'to' | 'cc' | 'bcc';
+          email: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Send a confirmation email to the requester.
+     */
+    sendConfirmationEmail?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
 export interface PayloadJobsStat {
@@ -3048,6 +3289,29 @@ export interface FooterSelect<T extends boolean = true> {
               label?: T;
             };
         id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  opra?:
+    | T
+    | {
+        disableForm?: T;
+        disabledMessage?: T;
+        recipients?:
+          | T
+          | {
+              type?: T;
+              email?: T;
+              id?: T;
+            };
+        sendConfirmationEmail?: T;
       };
   updatedAt?: T;
   createdAt?: T;

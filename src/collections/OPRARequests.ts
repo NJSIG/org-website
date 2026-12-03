@@ -8,7 +8,7 @@ import {
 import { hasText } from '@payloadcms/richtext-lexical/shared';
 import { CollectionConfig } from 'payload';
 
-export const OPRARequests: CollectionConfig = {
+export const OpraRequests: CollectionConfig = {
   slug: 'opra-requests',
   labels: {
     singular: 'OPRA Request',
