@@ -29,7 +29,15 @@ export const OPRARequest = (data: OpraRequest) => (
       </View>
       <View style={[opraStyles.box, { textAlign: 'center' }]}>
         <Text style={{ fontWeight: 700 }}>Important Notice</Text>
-        <Text></Text>
+        <Text>
+          The last page of this form contains important information related to your rights
+          concerning government records. Please read it carefully.
+        </Text>
+      </View>
+      <View style={{ display: 'flex', gap: 5 }}>
+        <View>
+          <Text style={{ fontWeight: 700 }}>Requester Information - Please Print</Text>
+        </View>
       </View>
     </Page>
   </Document>
