@@ -44,6 +44,7 @@
     "access": "secure",
     "app/api/auth": "",
     "blocks": "layout",
+    "blocks/Form": "",
     "collections": "database",
     "collections/Events": "",
     "components/Auth": "",
