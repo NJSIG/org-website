@@ -3,6 +3,9 @@ import { GlobalConfig, TextFieldSingleValidation } from 'payload';
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
+  typescript: {
+    interface: 'SiteSettings',
+  },
   access: {
     read: admin,
     update: admin,
@@ -12,6 +15,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'opra',
       label: 'OPRA Request Form',
       type: 'group',
+      required: true,
       fields: [
         {
           name: 'disableForm',
@@ -41,6 +45,9 @@ export const SiteSettings: GlobalConfig = {
         {
           name: 'recipients',
           type: 'array',
+          required: true,
+          minRows: 1,
+          maxRows: 10,
           admin: {
             description: 'Each recipient will receive the OPRA request email.',
           },

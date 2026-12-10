@@ -1,5 +1,6 @@
 import {
   BannerTitleBlock,
+  FormBlock,
   HeroSpinnerBlock,
   HiddenTitleBlock,
   PageTitleBlock,
@@ -18,7 +19,9 @@ type Blocks =
   | HeroSpinnerBlock
   | HiddenTitleBlock
   | PageTitleBlock
-  | SectionBlock;
+  | SectionBlock
+  | FormBlock;
+
 export type BlockSlugs = Blocks['blockType'];
 
 export type BlockFilters = {

@@ -28,7 +28,8 @@ import path from 'path';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
-import { admin, deny } from './access';
+import { admin, nobody } from './access';
+import { Form } from './blocks/Form/config';
 import { ContactPortraits } from './collections/ContactPortraits';
 import { Contacts } from './collections/Contacts';
 import { Documents } from './collections/Documents';
@@ -78,6 +79,7 @@ const blocks = [
   CollectionList,
   EmphasizedList,
   EventTiles,
+  Form,
   HeroSpinner,
   HiddenTitle,
   IconList,
@@ -217,9 +219,9 @@ export default buildConfig({
       }
 
       defaultJobsCollection.access.read = admin;
-      defaultJobsCollection.access.create = deny;
-      defaultJobsCollection.access.update = deny;
-      defaultJobsCollection.access.delete = deny;
+      defaultJobsCollection.access.create = nobody;
+      defaultJobsCollection.access.update = nobody;
+      defaultJobsCollection.access.delete = nobody;
 
       return defaultJobsCollection;
     },

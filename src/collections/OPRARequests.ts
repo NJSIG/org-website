@@ -1,4 +1,4 @@
-import { admin, agent, anyone } from '@/access';
+import { admin, agent, nobody } from '@/access';
 import { patternField } from '@/fields/Pattern';
 import {
   FixedToolbarFeature,
@@ -16,32 +16,17 @@ export const OpraRequests: CollectionConfig = {
   },
   access: {
     read: agent,
-    create: anyone,
+    create: nobody, // Limit creation to the Local API
     update: admin,
     delete: admin,
   },
   trash: true,
   admin: {
-    defaultColumns: [
-      'status',
-      'requestor.firstName',
-      'requestor.lastName',
-      'requestSummary',
-      'createdAt',
-    ],
-    useAsTitle: 'requestSummary',
+    defaultColumns: ['status', 'id', 'requestor.firstName', 'requestor.lastName', 'createdAt'],
+    useAsTitle: 'id',
     group: 'Values Collection',
   },
   fields: [
-    {
-      name: 'requestSummary',
-      type: 'text',
-      maxLength: 200,
-      required: true,
-      admin: {
-        description: 'A brief summary of the request',
-      },
-    },
     {
       name: 'requestor',
       type: 'group',
@@ -103,14 +88,17 @@ export const OpraRequests: CollectionConfig = {
               options: [
                 { label: 'Alabama', value: 'AL' },
                 { label: 'Alaska', value: 'AK' },
+                { label: 'American Samoa', value: 'AS' },
                 { label: 'Arizona', value: 'AZ' },
                 { label: 'Arkansas', value: 'AR' },
                 { label: 'California', value: 'CA' },
                 { label: 'Colorado', value: 'CO' },
                 { label: 'Connecticut', value: 'CT' },
                 { label: 'Delaware', value: 'DE' },
+                { label: 'District of Columbia', value: 'DC' },
                 { label: 'Florida', value: 'FL' },
                 { label: 'Georgia', value: 'GA' },
+                { label: 'Guam', value: 'GU' },
                 { label: 'Hawaii', value: 'HI' },
                 { label: 'Idaho', value: 'ID' },
                 { label: 'Illinois', value: 'IL' },
@@ -135,10 +123,12 @@ export const OpraRequests: CollectionConfig = {
                 { label: 'New York', value: 'NY' },
                 { label: 'North Carolina', value: 'NC' },
                 { label: 'North Dakota', value: 'ND' },
+                { label: 'Northern Mariana Islands', value: 'MP' },
                 { label: 'Ohio', value: 'OH' },
                 { label: 'Oklahoma', value: 'OK' },
                 { label: 'Oregon', value: 'OR' },
                 { label: 'Pennsylvania', value: 'PA' },
+                { label: 'Puerto Rico', value: 'PR' },
                 { label: 'Rhode Island', value: 'RI' },
                 { label: 'South Carolina', value: 'SC' },
                 { label: 'South Dakota', value: 'SD' },
@@ -146,6 +136,7 @@ export const OpraRequests: CollectionConfig = {
                 { label: 'Texas', value: 'TX' },
                 { label: 'Utah', value: 'UT' },
                 { label: 'Vermont', value: 'VT' },
+                { label: 'Virgin Islands', value: 'VI' },
                 { label: 'Virginia', value: 'VA' },
                 { label: 'Washington', value: 'WA' },
                 { label: 'West Virginia', value: 'WV' },
@@ -213,29 +204,14 @@ export const OpraRequests: CollectionConfig = {
             }),
           ],
         },
-        {
-          name: 'preferredDeliveryMethod',
-          type: 'radio',
-          options: [
-            { label: 'Pick-up', value: 'pick-up' },
-            { label: 'US Mail', value: 'us-mail' },
-            { label: 'On-Site Inspection', value: 'on-site' },
-            { label: 'Fax', value: 'fax' },
-            { label: 'E-mail', value: 'email' },
-          ],
-          required: true,
-          admin: {
-            layout: 'horizontal',
-          },
-        },
       ],
     },
     {
-      name: 'certifications',
+      name: 'declarations',
       type: 'group',
       fields: [
         {
-          name: 'convicted',
+          name: 'wasConvicted',
           type: 'radio',
           label:
             'Has the requestor been convicted of any indictable offense under the laws of New Jersey, any other state, or the United States?',
@@ -250,7 +226,7 @@ export const OpraRequests: CollectionConfig = {
           },
         },
         {
-          name: 'commercialUse',
+          name: 'forCommercialUse',
           type: 'radio',
           label: 'Will the requested records be used for a commercial purpose?',
           options: [
@@ -264,7 +240,7 @@ export const OpraRequests: CollectionConfig = {
           },
         },
         {
-          name: 'legalProceeding',
+          name: 'forLegalProceeding',
           type: 'radio',
           label: 'Are the records being requested in connection with a legal proceeding?',
           options: [
@@ -284,60 +260,69 @@ export const OpraRequests: CollectionConfig = {
       type: 'group',
       fields: [
         {
-          name: 'detail',
-          type: 'richText',
-          editor: lexicalEditor({
-            features: ({ rootFeatures }) => {
-              return [...rootFeatures, FixedToolbarFeature(), InlineToolbarFeature()];
-            },
-          }),
-        },
-        {
-          name: 'underCommonLaw',
-          type: 'checkbox',
-          label: 'Are the records also being requested under common law?',
-        },
-        {
-          name: 'commonLawInterest',
-          type: 'richText',
-          editor: lexicalEditor({
-            features: ({ rootFeatures }) => {
-              return [...rootFeatures, FixedToolbarFeature(), InlineToolbarFeature()];
-            },
-          }),
-          validate: (
-            /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
-            value: any,
-            { siblingData }: { siblingData: { underCommonLaw?: boolean } },
-          ) => {
-            const isCommonLaw = siblingData?.underCommonLaw;
-            const hasContent = hasText(value);
-
-            if (isCommonLaw && hasContent) {
-              return true;
-            }
-
-            return 'A common law interest is required when the request is made under common law.';
+          name: 'preferredDeliveryMethod',
+          type: 'radio',
+          options: [
+            { label: 'Pick-up', value: 'pick-up' },
+            { label: 'US Mail', value: 'us-mail' },
+            { label: 'On-Site Inspection', value: 'on-site' },
+            { label: 'Fax', value: 'fax' },
+            { label: 'E-mail', value: 'email' },
+          ],
+          required: true,
+          admin: {
+            layout: 'horizontal',
           },
+        },
+        {
+          name: 'description',
+          type: 'richText',
+          editor: lexicalEditor({
+            features: ({ rootFeatures }) => {
+              return [...rootFeatures, FixedToolbarFeature(), InlineToolbarFeature()];
+            },
+          }),
         },
       ],
     },
     {
-      name: 'signature',
-      type: 'group',
-      fields: [
-        {
-          name: 'eSignConsent',
-          type: 'checkbox',
-          label: 'Consent for electronic signature',
-          required: true,
+      name: 'underCommonLaw',
+      type: 'checkbox',
+      label: 'Are the records also being requested under common law?',
+    },
+    {
+      name: 'commonLawInterest',
+      type: 'richText',
+      editor: lexicalEditor({
+        features: ({ rootFeatures }) => {
+          return [...rootFeatures, FixedToolbarFeature(), InlineToolbarFeature()];
         },
-        {
-          name: 'eSignature',
-          type: 'text',
-          required: true,
-        },
-      ],
+      }),
+      validate: (
+        /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+        value: any,
+        { siblingData }: { siblingData: { underCommonLaw?: boolean } },
+      ) => {
+        const isCommonLaw = siblingData?.underCommonLaw;
+        const hasContent = hasText(value);
+
+        if (isCommonLaw && hasContent) {
+          return true;
+        }
+
+        return 'A common law interest is required when the request is made under common law.';
+      },
+    },
+    {
+      name: 'eSignConsent',
+      type: 'checkbox',
+      label: 'Consent for electronic signature',
+      required: true,
+    },
+    {
+      name: 'eSignature',
+      type: 'text',
+      required: true,
     },
     {
       name: 'meta',
@@ -374,6 +359,7 @@ export const OpraRequests: CollectionConfig = {
         {
           name: 'outsideSubmission',
           type: 'checkbox',
+          defaultValue: false,
           admin: {
             description:
               'Validation is skipped on submissions entered by NJSIG Staff from outside sources.',
@@ -383,6 +369,7 @@ export const OpraRequests: CollectionConfig = {
           name: 'reprocess',
           type: 'checkbox',
           label: 'Reprocess this Submission?',
+          defaultValue: false,
           admin: {
             description: 'Mark this submission to be reprocessed on the next job schedule.',
           },

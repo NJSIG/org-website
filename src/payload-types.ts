@@ -97,6 +97,7 @@ export interface Config {
     collectionList: CollectionListBlock;
     emphasizedList: EmphasizedListBlock;
     eventTiles: EventTilesBlock;
+    form: FormBlock;
     heroSpinner: HeroSpinnerBlock;
     hiddenTitle: HiddenTitleBlock;
     iconList: IconListBlock;
@@ -167,7 +168,7 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
-    'site-settings': SiteSetting;
+    'site-settings': SiteSettings;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -1321,6 +1322,16 @@ export interface SectionTitleBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "formBlock".
+ */
+export interface FormBlock {
+  formType: 'opra';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'form';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subfunds".
  */
 export interface Subfund {
@@ -1791,10 +1802,6 @@ export interface LegalNotice {
  */
 export interface OpraRequest {
   id: string;
-  /**
-   * A brief summary of the request
-   */
-  requestSummary: string;
   requestor: {
     firstName: string;
     middleInitial?: string | null;
@@ -1805,14 +1812,17 @@ export interface OpraRequest {
     state:
       | 'AL'
       | 'AK'
+      | 'AS'
       | 'AZ'
       | 'AR'
       | 'CA'
       | 'CO'
       | 'CT'
       | 'DE'
+      | 'DC'
       | 'FL'
       | 'GA'
+      | 'GU'
       | 'HI'
       | 'ID'
       | 'IL'
@@ -1837,10 +1847,12 @@ export interface OpraRequest {
       | 'NY'
       | 'NC'
       | 'ND'
+      | 'MP'
       | 'OH'
       | 'OK'
       | 'OR'
       | 'PA'
+      | 'PR'
       | 'RI'
       | 'SC'
       | 'SD'
@@ -1848,6 +1860,7 @@ export interface OpraRequest {
       | 'TX'
       | 'UT'
       | 'VT'
+      | 'VI'
       | 'VA'
       | 'WA'
       | 'WV'
@@ -1856,31 +1869,15 @@ export interface OpraRequest {
     zipCode: string;
     phone: string;
     fax?: string | null;
+  };
+  declarations: {
+    wasConvicted: 'yes' | 'no' | 'unknown';
+    forCommercialUse: 'yes' | 'no' | 'unknown';
+    forLegalProceeding: 'yes' | 'no' | 'unknown';
+  };
+  request: {
     preferredDeliveryMethod: 'pick-up' | 'us-mail' | 'on-site' | 'fax' | 'email';
-  };
-  certifications: {
-    convicted: 'yes' | 'no' | 'unknown';
-    commercialUse: 'yes' | 'no' | 'unknown';
-    legalProceeding: 'yes' | 'no' | 'unknown';
-  };
-  request?: {
-    detail?: {
-      root: {
-        type: string;
-        children: {
-          type: any;
-          version: number;
-          [k: string]: unknown;
-        }[];
-        direction: ('ltr' | 'rtl') | null;
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-        indent: number;
-        version: number;
-      };
-      [k: string]: unknown;
-    } | null;
-    underCommonLaw?: boolean | null;
-    commonLawInterest?: {
+    description?: {
       root: {
         type: string;
         children: {
@@ -1896,10 +1893,24 @@ export interface OpraRequest {
       [k: string]: unknown;
     } | null;
   };
-  signature: {
-    eSignConsent: boolean;
-    eSignature: string;
-  };
+  underCommonLaw?: boolean | null;
+  commonLawInterest?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  eSignConsent: boolean;
+  eSignature: string;
   meta?: {
     status?: ('submitted' | 'processed' | 'error') | null;
     processedAt?: string | null;
@@ -2753,7 +2764,6 @@ export interface ContactPortraitsSelect<T extends boolean = true> {
  * via the `definition` "opra-requests_select".
  */
 export interface OpraRequestsSelect<T extends boolean = true> {
-  requestSummary?: T;
   requestor?:
     | T
     | {
@@ -2767,28 +2777,24 @@ export interface OpraRequestsSelect<T extends boolean = true> {
         zipCode?: T;
         phone?: T;
         fax?: T;
-        preferredDeliveryMethod?: T;
       };
-  certifications?:
+  declarations?:
     | T
     | {
-        convicted?: T;
-        commercialUse?: T;
-        legalProceeding?: T;
+        wasConvicted?: T;
+        forCommercialUse?: T;
+        forLegalProceeding?: T;
       };
   request?:
     | T
     | {
-        detail?: T;
-        underCommonLaw?: T;
-        commonLawInterest?: T;
+        preferredDeliveryMethod?: T;
+        description?: T;
       };
-  signature?:
-    | T
-    | {
-        eSignConsent?: T;
-        eSignature?: T;
-      };
+  underCommonLaw?: T;
+  commonLawInterest?: T;
+  eSignConsent?: T;
+  eSignature?: T;
   meta?:
     | T
     | {
@@ -3109,9 +3115,9 @@ export interface Footer {
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
-export interface SiteSetting {
+export interface SiteSettings {
   id: string;
-  opra?: {
+  opra: {
     /**
      * Disabling the form will prevent users from submitting requests.
      */
@@ -3123,13 +3129,11 @@ export interface SiteSetting {
     /**
      * Each recipient will receive the OPRA request email.
      */
-    recipients?:
-      | {
-          type: 'to' | 'cc' | 'bcc';
-          email: string;
-          id?: string | null;
-        }[]
-      | null;
+    recipients: {
+      type: 'to' | 'cc' | 'bcc';
+      email: string;
+      id?: string | null;
+    }[];
     /**
      * Send a confirmation email to the requester.
      */

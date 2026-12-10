@@ -17,8 +17,8 @@ const allTopLevelBlocks: BlockSlugs[] = [
 ];
 
 const defaultBlockFilters: BlockFilters = {
-  default: ['bannerTitle', 'hiddenTitle', 'pageTitle', 'section'],
-  home: ['heroSpinner', 'hiddenTitle', 'section'],
+  default: ['bannerTitle', 'hiddenTitle', 'pageTitle', 'section', 'form'],
+  home: ['heroSpinner', 'hiddenTitle', 'section', 'form'],
   navOnly: [],
 };
 
