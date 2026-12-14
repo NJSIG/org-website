@@ -5,6 +5,7 @@ import {
   CollectionList,
   EmphasizedList,
   EventTiles,
+  Form,
   HeroSpinner,
   HiddenTitle,
   IconList,
@@ -29,7 +30,6 @@ import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
 import { admin, nobody } from './access';
-import { Form } from './blocks/Form/config';
 import { ContactPortraits } from './collections/ContactPortraits';
 import { Contacts } from './collections/Contacts';
 import { Documents } from './collections/Documents';

@@ -1,6 +1,7 @@
 import { Page } from '@/payload-types';
 import { Fragment } from 'react';
 import { BannerTitleBlock } from './BannerTitle/Component';
+import { FormBlock } from './Form/Component';
 import { HeroSpinnerBlock } from './HeroSpinner/Component';
 import { HiddenTitleBlock } from './HiddenTitle/Component';
 import { PageTitleBlock } from './PageTitle/Component';
@@ -17,6 +18,7 @@ const blockComponents = {
   hiddenTitle: HiddenTitleBlock,
   pageTitle: PageTitleBlock,
   section: SectionBlock,
+  form: FormBlock,
 };
 
 export const RenderBlocks: React.FC<RenderBlocksProps> = ({ blocks, searchParams }) => {

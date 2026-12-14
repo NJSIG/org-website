@@ -14,6 +14,7 @@ const allTopLevelBlocks: BlockSlugs[] = [
   'hiddenTitle',
   'pageTitle',
   'section',
+  'form',
 ];
 
 const defaultBlockFilters: BlockFilters = {

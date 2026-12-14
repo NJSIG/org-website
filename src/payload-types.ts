@@ -437,7 +437,8 @@ export interface Page {
      * Select the template for this page. The template value will determine which blocks are available.
      */
     template: 'default' | 'home' | 'navOnly';
-    blocks?: (BannerTitleBlock | HeroSpinnerBlock | HiddenTitleBlock | PageTitleBlock | SectionBlock)[] | null;
+    blocks?:
+      (BannerTitleBlock | HeroSpinnerBlock | HiddenTitleBlock | PageTitleBlock | SectionBlock | FormBlock)[] | null;
   };
   meta?: {
     title?: string | null;
@@ -1322,7 +1323,7 @@ export interface SectionTitleBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "formBlock".
+ * via the `definition` "FormBlock".
  */
 export interface FormBlock {
   formType: 'opra';

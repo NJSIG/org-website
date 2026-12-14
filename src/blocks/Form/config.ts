@@ -8,9 +8,9 @@ const formOptions: FormTypeOptions = {
 
 export const Form: Block = {
   slug: 'form',
-  interfaceName: 'formBlock',
+  interfaceName: 'FormBlock',
   admin: {
-    group: 'Buttons & Content',
+    group: 'Layout',
     images: {
       thumbnail: {
         url: '/blocks/form/thumb.png',

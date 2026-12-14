@@ -3,6 +3,7 @@ import { CMSButton } from './CMSButton/config';
 import { CollectionList } from './CollectionList/config';
 import { EmphasizedList } from './EmphasizedList/config';
 import { EventTiles } from './EventTiles/config';
+import { Form } from './Form/config';
 import { HeroSpinner } from './HeroSpinner/config';
 import { HiddenTitle } from './HiddenTitle/config';
 import { IconList } from './IconList/config';
@@ -20,6 +21,7 @@ export {
   CollectionList,
   EmphasizedList,
   EventTiles,
+  Form,
   HeroSpinner,
   HiddenTitle,
   IconList,
