@@ -18,12 +18,39 @@ export const SectionContent: Block = {
   },
   fields: [
     {
-      name: 'centerBlock',
-      type: 'checkbox',
-      defaultValue: false,
-      admin: {
-        description: 'If enabled, the content will be centered within the section.',
-      },
+      type: 'group',
+      label: 'Layout Options',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'centerBlock',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: {
+                description: 'If enabled, the content will be centered within the section.',
+              },
+            },
+            {
+              name: 'fullWidth',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: {
+                description: 'If enabled, the content will span the full section width.',
+              },
+            },
+            {
+              name: 'finePrint',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: {
+                description: 'If enabled, reduces line spacing.',
+              },
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'content',

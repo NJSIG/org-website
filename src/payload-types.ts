@@ -1275,6 +1275,14 @@ export interface SectionContentBlock {
    */
   centerBlock?: boolean | null;
   /**
+   * If enabled, the content will span the full section width.
+   */
+  fullWidth?: boolean | null;
+  /**
+   * If enabled, reduces line spacing.
+   */
+  finePrint?: boolean | null;
+  /**
    * Formatting options are limited to maintain consistency across the site.
    */
   content: {
