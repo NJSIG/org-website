@@ -4,6 +4,7 @@ import {
   BoldFeature,
   FixedToolbarFeature,
   HeadingFeature,
+  IndentFeature,
   InlineToolbarFeature,
   ItalicFeature,
   lexicalEditor,
@@ -11,6 +12,7 @@ import {
   LinkFields,
   OrderedListFeature,
   ParagraphFeature,
+  SuperscriptFeature,
   TextStateFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical';
@@ -32,6 +34,8 @@ export const defaultLexical = lexicalEditor({
     BoldFeature(),
     ItalicFeature(),
     AlignFeature(),
+    IndentFeature(),
+    SuperscriptFeature(),
     LinkFeature({
       enabledCollections: ['pages', 'events'],
       fields: ({ defaultFields }) => {
