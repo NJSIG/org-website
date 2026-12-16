@@ -554,7 +554,11 @@ export interface HiddenTitleBlock {
  * via the `definition` "PageTitleBlock".
  */
 export interface PageTitleBlock {
+  padding?: ('spacious' | 'cozy' | 'compact') | null;
+  background?: ('light' | 'dark' | 'none') | null;
+  iconPosition?: ('hidden' | 'before' | 'after') | null;
   title: string;
+  icon?: string | null;
   /**
    * The subtitle is displayed below the main title in a smaller font size.
    */
