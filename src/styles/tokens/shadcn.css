@@ -12,26 +12,26 @@
  */
 
 :root {
-  --foreground: var(--color-battleship-gray-950);
-  --muted: var(--color-battleship-gray-200);
-  --muted-foreground: var(--color-battleship-gray-950);
   --border: var(--color-battleship-gray-400);
-  --ring: var(--color-battleship-gray-400);
-  --destructive: var(--color-raspberry-600);
-  --success: var(--color-sea-green-600);
-  --info: var(--color-cerulean-600);
   --card: var(--color-battleship-gray-50);
+  --destructive: var(--color-raspberry-600);
+  --foreground: var(--color-foreground);
+  --info: var(--color-cerulean-600);
+  --input: var(--color-battleship-gray-400);
+  --muted: var(--color-battleship-gray-200);
+  --muted-foreground: var(--color-foreground-muted);
+  --primary: var(--color-njsig-primary);
+  --primary-foreground: var(--color-foreground-inverted);
+  --ring: var(--color-battleship-gray-400);
+  --success: var(--color-sea-green-600);
 
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --input: oklch(0.922 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
