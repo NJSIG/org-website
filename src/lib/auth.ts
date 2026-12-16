@@ -147,7 +147,7 @@ const initializeAuth = async (payload: Payload) => {
                 email: betterAuthUser.email,
                 firstName: name[0] ?? '',
                 lastName: name.slice(1).join(' ') ?? '',
-                role: 'user',
+                roles: ['user'],
               },
               draft: false,
             });
