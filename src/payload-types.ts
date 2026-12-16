@@ -598,6 +598,7 @@ export interface SectionBlock {
     | CollectionListBlock
     | EmphasizedListBlock
     | EventTilesBlock
+    | FormBlock
     | IconListBlock
     | ImageCalloutBlock
     | MetricsBlock
@@ -1067,6 +1068,16 @@ export interface EventTilesBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FormBlock".
+ */
+export interface FormBlock {
+  formType: 'opra';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'form';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "IconListBlock".
  */
 export interface IconListBlock {
@@ -1328,16 +1339,6 @@ export interface SectionTitleBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'sectionTitle';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FormBlock".
- */
-export interface FormBlock {
-  formType: 'opra';
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'form';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

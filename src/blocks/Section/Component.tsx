@@ -9,6 +9,7 @@ import { OptimizedImageBlock } from '@/blocks/OptimizedImage/Component';
 import { RelatedCardsBlock } from '@/blocks/RelatedCards/Component';
 import { SectionBlock as BaseSectionBlockProps } from '@/payload-types';
 import { cn } from '@/utilities/cn';
+import { FormBlock } from '../Form/Component';
 import { SectionColumnsBlock } from './blocks/SectionColumns/Component';
 import { SectionContentBlock } from './blocks/SectionContent/Component';
 import { SectionTitleBlock } from './blocks/SectionTitle/Component';
@@ -22,6 +23,7 @@ const sectionBlockComponents = {
   collectionList: CollectionListBlock,
   emphasizedList: EmphasizedListBlock,
   eventTiles: EventTilesBlock,
+  form: FormBlock,
   iconList: IconListBlock,
   imageCallout: ImageCalloutBlock,
   metrics: MetricsBlock,
@@ -49,7 +51,7 @@ export const SectionBlock: React.FC<SectionBlockProps> = ({
         })}
       >
         <div
-          className={cn('mx-auto w-full group/section', {
+          className={cn('group/section mx-auto w-full', {
             'content-width-narrow max-w-section-narrow': contentWidth === 'narrow',
             'content-width-normal max-w-section': contentWidth === 'normal',
             'content-width-wide max-w-section-wide': contentWidth === 'wide',

@@ -17,6 +17,7 @@ const allSectionBlocks: SectionBlockSlugs[] = [
   'collectionList',
   'emphasizedList',
   'eventTiles',
+  'form',
   'iconList',
   'imageCallout',
   'metrics',

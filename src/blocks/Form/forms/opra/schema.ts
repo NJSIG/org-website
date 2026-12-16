@@ -146,6 +146,9 @@ const baseSchema = z.object({
       message: 'Request is required.',
     }),
   }),
+  readRightsAndPayment: z.boolean().refine((b) => b === true, {
+    error: () => 'Acknowledgment is required.',
+  }),
   eSignConsent: z.boolean().refine((b) => b === true, {
     error: () => 'E-Sign Consent is required.',
   }),

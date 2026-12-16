@@ -3,6 +3,7 @@ import {
   CollectionListBlock,
   EmphasizedListBlock,
   EventTilesBlock,
+  FormBlock,
   IconListBlock,
   ImageCalloutBlock,
   MetricsBlock,
@@ -22,6 +23,7 @@ type SectionBlocks =
   | CollectionListBlock
   | EmphasizedListBlock
   | EventTilesBlock
+  | FormBlock
   | IconListBlock
   | ImageCalloutBlock
   | MetricsBlock
