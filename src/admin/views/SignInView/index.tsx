@@ -8,7 +8,7 @@ import { SignInForm } from '@/admin/components/Auth/SignInForm';
 import { Logo } from '@/components/Logo';
 import { ADMIN_ROUTE } from '@/lib/authPaths';
 import { useTheme } from '@payloadcms/ui';
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 
 /**
  * Registered as `views.login` component in the Payload config and
@@ -43,8 +43,23 @@ const goToAdmin = () => {
   window.location.assign(ADMIN_ROUTE);
 };
 
+const getDomTheme = (): 'light' | 'dark' | null => {
+  const attr = document.documentElement.getAttribute('data-theme');
+  return attr === 'dark' || attr === 'light' ? attr : null;
+};
+
+const subscribeToDomTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+};
+
 export const SignInView: React.FC = () => {
-  const { theme } = useTheme();
+  const { theme: contextTheme } = useTheme();
+  // The context theme starts from a server default and can lag the user's stored preference on
+  // first load; Payload sets `data-theme` on <html> early, so it is preferred when present.
+  const domTheme = useSyncExternalStore(subscribeToDomTheme, getDomTheme, () => null);
+  const theme = domTheme ?? contextTheme;
   const [step, setStep] = useState<Step>({ name: 'signIn' });
 
   let view: React.ReactNode;
@@ -103,7 +118,7 @@ export const SignInView: React.FC = () => {
   }
 
   return (
-    <div className="njsig__custom bg-njsig-background dark:bg-azure-900 flex min-h-screen w-full flex-col px-4">
+    <div className="njsig__custom njsig__sign-in bg-njsig-background dark:bg-azure-900 flex min-h-screen w-full flex-col px-4">
       <main className="flex grow flex-col items-center justify-center gap-6">
         <Logo style="wordmark" theme={theme} loading="eager" />
         {view}
