@@ -2,8 +2,8 @@ import DynamicIcon from '@/components/DynamicIcon';
 import { PageHeader, PageTitle } from '@/components/PageHeader';
 import { RichText } from '@/components/RichText';
 import { PageTitleBlock as PageTitleBlockProps } from '@/payload-types';
+import { cn } from '@/utilities/cn';
 import { hasText } from '@payloadcms/richtext-lexical/shared';
-import { cn } from 'cn';
 
 export const PageTitleBlock: React.FC<PageTitleBlockProps> = ({
   padding,
@@ -22,7 +22,9 @@ export const PageTitleBlock: React.FC<PageTitleBlockProps> = ({
       {hasText(subtitle) && (
         <RichText
           data={subtitle}
-          className={cn('text-njsig-shade', { 'pl-14': iconPosition === 'before' })}
+          className={cn('prose-azure', {
+            'pl-14': iconPosition === 'before',
+          })}
         />
       )}
     </PageHeader>

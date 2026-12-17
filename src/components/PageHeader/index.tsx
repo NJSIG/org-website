@@ -10,7 +10,7 @@ export const pageHeaderVariants = cva('px-6', {
     },
     background: {
       light: 'bg-njsig-background text-njsig-shade',
-      dark: 'bg-njsig-shade text-njsig-background',
+      dark: 'bg-njsig-shade text-njsig-background dark',
       none: 'text-njsig-shade bg-transparent',
     },
   },
@@ -45,5 +45,5 @@ export const PageSubtitle: React.FC<{ children: React.ReactNode; className?: str
   children,
   className,
 }) => {
-  return <p className={cn('max-w-2xl text-lg font-medium', className)}>{children}</p>;
+  return <p className={cn('prose prose-lg prose-azure', className)}>{children}</p>;
 };
