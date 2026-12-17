@@ -1,7 +1,7 @@
 import { LinkField } from '@/fields/Link/types';
 import { buttonVariants } from '@/primitives/ui/button';
+import { cn } from '@/utilities/cn';
 import { getPagePath } from '@/utilities/getPagePath';
-import { cn } from 'cn';
 import Link from 'next/link';
 import DynamicIcon from '../DynamicIcon';
 import { Hyperlink } from '../Hyperlink';

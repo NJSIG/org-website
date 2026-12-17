@@ -1,7 +1,7 @@
 'use client';
 
+import { cn } from '@/utilities/cn';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from 'cn';
 import { useMemo } from 'react';
 
 import { Label } from '@/primitives/ui/label';

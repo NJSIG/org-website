@@ -112,8 +112,8 @@ const EventHeader: React.FC<Event> = ({
 
   return (
     <PageHeader
-      inner={{ className: 'gap-1' }}
-      className="text-foreground bg-(--event-theme-background)"
+      innerClassName="gap-1"
+      outerClassName="text-foreground bg-(--event-theme-background)"
     >
       <small className="text-(--event-theme-shade) text-sm font-semibold">
         <time dateTime={startDateFromProps}>
@@ -128,7 +128,7 @@ const EventHeader: React.FC<Event> = ({
           </>
         )}
       </small>
-      <div className="flex items-center justify-between mb-2">
+      <div className="mb-2 flex items-center justify-between">
         <PageTitle>{title}</PageTitle>
         {/* TODO: Implement add to calendar function */}
       </div>
@@ -231,7 +231,7 @@ const EventDetails: React.FC<Event> = ({
 
   return (
     <div className="px-4 py-12">
-      <div className="max-w-7xl mx-auto flex flex-col items-start gap-4">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-4">
         <TitleTheme size="responsive" animated={false}>
           Event Details
         </TitleTheme>
@@ -290,7 +290,7 @@ const EventDetails: React.FC<Event> = ({
 const EventResources: React.FC<Event> = ({ description, resources }) => {
   return (
     <div className="px-4 py-12">
-      <div className="max-w-7xl mx-auto flex flex-col items-start gap-4">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-4">
         <TitleTheme size="responsive" animated={!description}>
           Meeting Resources
         </TitleTheme>
@@ -307,7 +307,7 @@ const EventAgenda: React.FC<Event> = ({ description, trusteeMeetingAgenda }) => 
 
   return (
     <div className="px-4 py-12">
-      <div className="max-w-7xl mx-auto flex flex-col items-start gap-4">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-4">
         <TitleTheme size="responsive" animated={!description}>
           Meeting Agenda
         </TitleTheme>
@@ -317,7 +317,7 @@ const EventAgenda: React.FC<Event> = ({ description, trusteeMeetingAgenda }) => 
               "w-full [grid-template-areas:'agenda'] lg:[grid-template-areas:'agenda_placeholder']",
             )}
           >
-            <Bento.Generic className="[grid-area:agenda] p-0 flex items-stretch">
+            <Bento.Generic className="flex items-stretch p-0 [grid-area:agenda]">
               <ResourceItem item={trusteeMeetingAgenda} className="w-full" />
             </Bento.Generic>
             <Bento.Placeholder className="[grid-area:placeholder]" />
@@ -335,7 +335,7 @@ const EventMinutes: React.FC<Event> = ({ description, trusteeMeetingMinutes }) =
 
   return (
     <div className="px-4 py-12">
-      <div className="max-w-7xl mx-auto flex flex-col items-start gap-4">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-4">
         <TitleTheme size="responsive" animated={!description}>
           Meeting Minutes
         </TitleTheme>
@@ -358,7 +358,7 @@ const EventMinutes: React.FC<Event> = ({ description, trusteeMeetingMinutes }) =
             </Bento.Item>
           )}
           {trusteeMeetingMinutes.resource?.document && (
-            <Bento.Generic className="[grid-area:resource] p-0 flex items-stretch">
+            <Bento.Generic className="flex items-stretch p-0 [grid-area:resource]">
               <ResourceItem item={trusteeMeetingMinutes} className="w-full" />
             </Bento.Generic>
           )}
@@ -374,8 +374,8 @@ const EventRelated: React.FC<{ animateSectionTitle: boolean; events: EventTileDa
   events,
 }) => {
   return (
-    <div className="px-4 pt-8 pb-12 lg:pb-20">
-      <div className="max-w-7xl mx-auto flex flex-col items-start gap-4">
+    <div className="px-4 pb-12 pt-8 lg:pb-20">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-4">
         <TitleTheme size="responsive" animated={animateSectionTitle}>
           Related Events
         </TitleTheme>
