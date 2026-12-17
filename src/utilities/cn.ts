@@ -1,6 +1,10 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { createCn } from 'cn/config';
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+export const cn = createCn({
+  extend: {
+    classGroups: {
+      'prose-size': [{ prose: ['sm', 'base', 'lg', 'xl', '2xl'] }],
+      'prose-color': [{ prose: ['battleship', 'azure'] }],
+    },
+  },
+});

@@ -1,6 +1,6 @@
+import { cn } from '@/utilities/cn';
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from 'cn';
 
 const buttonVariants = cva(
   'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap outline-offset-4 transition-all focus-visible:ring-4 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0',

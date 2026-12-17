@@ -1,6 +1,6 @@
 import { Button, buttonVariants } from '@/primitives/ui/button';
+import { cn } from '@/utilities/cn';
 import { generateEventLink } from '@/utilities/generateEventLink';
-import { cn } from 'cn';
 import { ArrowUpRightIcon, DownloadIcon } from 'lucide-react';
 import Link from 'next/link';
 import { EventCardData } from '../types';
